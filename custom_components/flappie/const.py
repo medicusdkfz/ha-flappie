@@ -4,6 +4,8 @@ from __future__ import annotations
 
 DOMAIN = "flappie"
 
+CONF_ENABLE_HEALTH_TRACKING = "enable_health_tracking"
+
 BASE_URL = "https://app.flappiedoors.com"
 
 # 300 s: cloud events already appear ~5–10 min after a flap pass, so a 60 s
