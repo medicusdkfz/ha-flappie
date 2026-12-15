@@ -57,7 +57,7 @@ Den Ordner `custom_components/flappie` nach `<config>/custom_components/` kopier
 
 *Einstellungen → Geräte & Dienste → Integration hinzufügen → „Flappie“*. Nach der Anmeldung kannst du im nächsten Schritt das lokale Gesundheits-Tracking (Wurmkur, Flohbehandlung, Arztbesuche) optional deaktivieren. Bei einer späteren Passwortänderung startet Home Assistant automatisch einen Reauth-Flow.
 
-Benötigt Home Assistant **2024.12** oder neuer.
+Benötigt Home Assistant **2025.11** oder neuer.
 
 ## Entitäten
 
@@ -82,6 +82,8 @@ Alle Entitäten werden pro Katzenklappe angelegt. `<name>` steht für den Gerät
 | Türstatus | Sensor (Enum) | Tatsächlicher Zustand `locked`/`unlocked` mit `reason` und `lock_until` — kann vom eingestellten Modus abweichen, z. B. bei aktiver Beutesperre |
 | Letztes Ereignis | Sensor (Zeitstempel) | Neueste Erkennung an der Klappe |
 | Letztes Beute-Ereignis | Sensor (Zeitstempel) | Dauerhaft — stammt aus dem Cloud-Dashboard und überlebt den 7-Tage-Verfall der Ereignisliste (siehe [API-Hinweise](#api-hinweise--einschränkungen)) |
+| Letztes Video | Sensor (Zeitstempel) | Neuestes Ereignisvideo; die Attribute `media_content_id`, `prey` und `bundle_id` erlauben Karten und Automationen, den neuesten Clip abzuspielen, ohne Medientitel zu parsen |
+| Letztes Beute-Video | Sensor (Zeitstempel) | Dasselbe, nur für Beute-Ereignisse — `unknown`, sobald das letzte Beute-Video serverseitig verfallen ist |
 | Ereignisse heute | Sensor | Erkennungen seit Mitternacht (lokal) |
 | Beute heute | Sensor | Beutefunde seit Mitternacht (lokal) |
 | Blockierte Beute | Sensor | Kontoweiter Zähler aus dem Cloud-Dashboard |
@@ -97,7 +99,7 @@ Alle Entitäten werden pro Katzenklappe angelegt. `<name>` steht für den Gerät
 | Letztes Ereignisbild | Image | Schnappschuss des neuesten Ereignisses; holt immer eine frische signierte URL |
 | Ereignis 1–4 | Image | Schnappschüsse der vier neuesten Ereignisse mit `bundle_id`, `created_at`, `is_prey` — ideal für Bildkarten im Dashboard |
 | Klappen-Ereignis | Event | Feuert `activity` oder `prey` mit `bundle_id`, `created_at`, `has_video` |
-| **Medienquelle** | — | *Medien → Flappie* listet die letzten Ereignisvideos (🐾 Aktivität / 🐭 Beute) mit Vorschaubildern, abspielbar im Browser oder auf Media-Playern |
+| **Medienquelle** | — | *Medien → Flappie* listet die letzten Ereignisvideos mit Vorschaubildern (Titel `JJJJ-MM-TT HH:MM:SS – Name`, 🐭 markiert Beute), abspielbar im Browser oder auf Media-Playern. Die `media_content_id` endet auf ein sortierbares, sprachunabhängiges Segment: `…/<bundle_id>/<JJJJ-MM-TT_HH-MM-SS>[_prey]` |
 
 ### Katzen
 

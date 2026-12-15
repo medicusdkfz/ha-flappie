@@ -11,6 +11,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import FlappieConfigEntry
 from .const import EVENT_TYPE_ACTIVITY, EVENT_TYPE_PREY, SIGNAL_NEW_BUNDLE
+from .coordinator import bundle_media_content_id
 from .entity import FlappieEntity
 
 
@@ -51,12 +52,19 @@ class FlappieBundleEvent(FlappieEntity, EventEntity):
     def _handle_bundle(self, bundle: dict[str, Any]) -> None:
         if bundle.get("catflap_id") != self._device_id:
             return
+        has_video = bundle.get("video_file") is not None
         self._trigger_event(
             EVENT_TYPE_PREY if bundle.get("is_prey") else EVENT_TYPE_ACTIVITY,
             {
                 "bundle_id": bundle.get("id"),
                 "created_at": bundle.get("created_at"),
-                "has_video": bundle.get("video_file") is not None,
+                "has_video": has_video,
+                "prey": bool(bundle.get("is_prey")),
+                "media_content_id": (
+                    bundle_media_content_id(self._entry_id, bundle)
+                    if has_video
+                    else None
+                ),
             },
         )
         self.async_write_ha_state()

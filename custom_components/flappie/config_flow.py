@@ -37,6 +37,7 @@ class FlappieConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the Flappie config flow."""
 
     VERSION = 1
+    _pending_entry_data: dict[str, Any]
 
     async def _async_validate(self, email: str, password: str) -> str | None:
         """Try to log in; return an error key or None."""

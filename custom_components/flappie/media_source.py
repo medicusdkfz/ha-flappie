@@ -20,7 +20,7 @@ from homeassistant.util import dt as dt_util
 
 from .api import FlappieApiError
 from .const import DOMAIN
-from .coordinator import parse_flappie_datetime
+from .coordinator import bundle_media_identifier, parse_flappie_datetime
 
 
 async def async_get_media_source(hass: HomeAssistant) -> FlappieMediaSource:
@@ -45,7 +45,10 @@ class FlappieMediaSource(MediaSource):
         ]
 
     async def async_resolve_media(self, item: MediaSourceItem) -> PlayMedia:
-        entry_id, _, bundle_id = (item.identifier or "").partition("/")
+        # Identifier: <entry_id>/<bundle_id>[/<sortierbarer Name>] —
+        # das dritte Segment ist rein informativ und wird ignoriert.
+        entry_id, _, rest = (item.identifier or "").partition("/")
+        bundle_id = rest.partition("/")[0]
         entry = self.hass.config_entries.async_get_entry(entry_id)
         if entry is None or entry.state is not ConfigEntryState.LOADED:
             raise Unresolvable("Flappie-Integration nicht geladen")
@@ -68,19 +71,26 @@ class FlappieMediaSource(MediaSource):
                     if not bundle.get("video_file"):
                         continue
                     created = parse_flappie_datetime(bundle.get("created_at"))
+                    # ISO-Zeitstempel mit Jahr: sortiert als Text chronologisch
+                    # korrekt, auch über Monats- und Jahreswechsel (Issue #3).
                     when = (
-                        dt_util.as_local(created).strftime("%d.%m. %H:%M")
+                        dt_util.as_local(created).strftime("%Y-%m-%d %H:%M:%S")
                         if created
                         else str(bundle.get("id"))
                     )
-                    prefix = "🐭 Beute " if bundle.get("is_prey") else "🐾 "
+                    # Beute-Marker als Suffix, damit die Sortierung nach Titel
+                    # chronologisch bleibt; maschinenlesbar steht "_prey" im
+                    # Identifier.
+                    suffix = " 🐭" if bundle.get("is_prey") else ""
                     children.append(
                         BrowseMediaSource(
                             domain=DOMAIN,
-                            identifier=f"{entry.entry_id}/{bundle['id']}",
+                            identifier=bundle_media_identifier(
+                                entry.entry_id, bundle
+                            ),
                             media_class=MediaClass.VIDEO,
                             media_content_type="video/mp4",
-                            title=f"{prefix}{when} – {device_name}",
+                            title=f"{when} – {device_name}{suffix}",
                             can_play=True,
                             can_expand=False,
                             thumbnail=bundle.get("image"),

@@ -9,8 +9,8 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import FlappieConfigEntry
 from .const import (
-    HEALTH_INTERVAL_MAX,
     CONF_ENABLE_HEALTH_TRACKING,
+    HEALTH_INTERVAL_MAX,
     HEALTH_TYPES,
     PREY_LOCK_MINUTES_MAX,
     PREY_LOCK_MINUTES_MIN,

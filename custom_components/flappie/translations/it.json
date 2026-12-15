@@ -96,6 +96,8 @@
       },
       "last_event": { "name": "Ultimo evento" },
       "last_prey_event": { "name": "Ultimo evento con preda" },
+      "last_video": { "name": "Ultimo video" },
+      "last_prey_video": { "name": "Ultimo video con preda" },
       "signal_quality": { "name": "Qualità del segnale" },
       "blocked_prey": { "name": "Prede bloccate" },
       "cat_weight": { "name": "Peso" },

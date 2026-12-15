@@ -67,6 +67,27 @@ def parse_flappie_datetime(value: str | None) -> datetime | None:
     return parsed
 
 
+def bundle_media_identifier(entry_id: str, bundle: dict[str, Any]) -> str:
+    """Media-source identifier of a bundle video.
+
+    Format: <entry_id>/<bundle_id>[/<YYYY-MM-DD_HH-MM-SS>[_prey]]
+    Only the first two segments address the video; the third is an
+    informative, sortable, language-independent name (issue #3).
+    """
+    created = parse_flappie_datetime(bundle.get("created_at"))
+    suffix = ""
+    if created is not None:
+        suffix = "/" + dt_util.as_local(created).strftime("%Y-%m-%d_%H-%M-%S")
+        if bundle.get("is_prey"):
+            suffix += "_prey"
+    return f"{entry_id}/{bundle['id']}{suffix}"
+
+
+def bundle_media_content_id(entry_id: str, bundle: dict[str, Any]) -> str:
+    """Full media_content_id (media-source URI) of a bundle video."""
+    return f"media-source://{DOMAIN}/{bundle_media_identifier(entry_id, bundle)}"
+
+
 @dataclass
 class FlappieDeviceData:
     """Everything we know about one cat door."""

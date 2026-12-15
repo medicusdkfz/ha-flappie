@@ -58,7 +58,7 @@ Copy `custom_components/flappie` into `<config>/custom_components/` and restart 
 
 *Settings → Devices & Services → Add Integration → “Flappie”* and sign in with your Flappie app account. The next step lets you optionally disable local health tracking (treatments and vet visits). If you change your password later, Home Assistant will prompt for re-authentication automatically.
 
-Requires Home Assistant **2024.12** or newer.
+Requires Home Assistant **2025.11** or newer.
 
 ## Entities
 
@@ -83,6 +83,8 @@ All entities are created per cat door. `<name>` below is your device name (HA ma
 | Door state | Sensor (enum) | Actual state `locked`/`unlocked` with `reason` and `lock_until` attributes — may differ from your chosen mode, e.g. while a prey lock is active |
 | Last event | Sensor (timestamp) | Newest detection at the flap |
 | Last prey event | Sensor (timestamp) | Persistent — sourced from the cloud dashboard, survives the 7-day event expiry (see [API notes](#api-notes--limitations)) |
+| Last video | Sensor (timestamp) | Newest event video; attributes `media_content_id`, `prey` and `bundle_id` let cards and automations play the latest clip without parsing media titles |
+| Last prey video | Sensor (timestamp) | Same, but only for prey events — `unknown` once the last prey video has expired server-side |
 | Events today | Sensor | Detections since local midnight |
 | Prey today | Sensor | Prey detections since local midnight |
 | Blocked prey | Sensor | Account-wide counter from the cloud dashboard |
@@ -98,7 +100,7 @@ All entities are created per cat door. `<name>` below is your device name (HA ma
 | Last event image | Image | Snapshot of the newest event; always fetches a fresh signed URL |
 | Event 1–4 | Image | Snapshots of the four newest events with `bundle_id`, `created_at`, `is_prey` attributes — ideal for dashboard picture cards |
 | Event entity | Event | Fires `activity` or `prey` with `bundle_id`, `created_at`, `has_video` |
-| **Media source** | — | *Media → Flappie* lists the recent event videos (🐾 activity / 🐭 prey) with thumbnails, playable in the browser or on any media player |
+| **Media source** | — | *Media → Flappie* lists the recent event videos with thumbnails (title `YYYY-MM-DD HH:MM:SS – name`, 🐭 marks prey), playable in the browser or on any media player. The `media_content_id` ends in a sortable, language-independent segment: `…/<bundle_id>/<YYYY-MM-DD_HH-MM-SS>[_prey]` |
 
 ### Cats
 

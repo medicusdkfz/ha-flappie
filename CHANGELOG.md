@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 — 2026-12-15
+
+- **Health tracking is now optional** (#1, thanks @GuentherAtThePhone): a new setup step lets you skip the local deworming/flea/vet entities entirely. Existing installations keep them enabled.
+- **Machine-friendly media and events** (#3, thanks @Raouzer):
+  - Media browser titles now carry a sortable ISO timestamp with year (`2026-12-02 06:37:12 – name`, 🐭 marks prey) — sorting by name stays chronological across month and year boundaries
+  - New `media_content_id`s end in a sortable, language-independent segment: `…/<bundle_id>/<YYYY-MM-DD_HH-MM-SS>[_prey]`; previously saved IDs stay playable
+  - New sensors **Last video** and **Last prey video** (timestamp) with `media_content_id`, `prey` and `bundle_id` attributes — build a "latest clip" card without parsing titles
+  - The flap event now also carries `prey` and `media_content_id` attributes
+- **Statistics metadata now sets `unit_class`** (#2, thanks @gjohansson-ST) — silences a Home Assistant deprecation that will become an error. Minimum Home Assistant is now **2025.11**.
+
 ## 0.8.7 — 2026-12-15
 
 - **Default cloud poll interval raised from 60 s to 300 s** (#4, contributed by Flappie themselves — thanks!). Flap events only become visible in the cloud ~5–10 minutes after a pass anyway, and across all installations the shorter interval multiplied backend load without buying real latency. Please update so the unofficial API stays a welcome guest.

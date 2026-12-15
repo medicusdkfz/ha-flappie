@@ -20,7 +20,12 @@ from homeassistant.util import dt as dt_util
 
 from . import FlappieConfigEntry
 from .const import CONF_ENABLE_HEALTH_TRACKING, HEALTH_ICONS, HEALTH_TYPES
-from .coordinator import FlappieDeviceData, add_months, parse_flappie_datetime
+from .coordinator import (
+    FlappieDeviceData,
+    add_months,
+    bundle_media_content_id,
+    parse_flappie_datetime,
+)
 from .entity import FlappieCatEntity, FlappieEntity
 
 
@@ -92,6 +97,11 @@ async def async_setup_entry(
     entities.extend(
         FlappieLastPreySensor(coordinator, device_id)
         for device_id in coordinator.data.devices
+    )
+    entities.extend(
+        FlappieLastVideoSensor(coordinator, device_id, entry.entry_id, prey_only)
+        for device_id in coordinator.data.devices
+        for prey_only in (False, True)
     )
     entities.extend(
         FlappieTodaySensor(coordinator, device_id, description)
@@ -182,6 +192,60 @@ class FlappieLastPreySensor(FlappieEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         return {
             "bundle_id": (self.device_data.last_prey_bundle or {}).get("id"),
+        }
+
+
+class FlappieLastVideoSensor(FlappieEntity, SensorEntity):
+    """Neuestes Ereignis-Video (optional nur Beute), mit media_content_id.
+
+    Karten und Automationen koennen damit das jeweils neueste Video direkt
+    abspielen, ohne Medien-Titel zu parsen (Issue #3). Bundles verfallen
+    serverseitig nach 7 Tagen; ist kein Video mehr verfuegbar, ist der
+    Wert unknown.
+    """
+
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+
+    def __init__(
+        self, coordinator, device_id: str, entry_id: str, prey_only: bool
+    ) -> None:
+        key = "last_prey_video" if prey_only else "last_video"
+        super().__init__(coordinator, device_id, key)
+        self._entry_id = entry_id
+        self._prey_only = prey_only
+        self._attr_translation_key = key
+        self._attr_icon = "mdi:video-box" if prey_only else "mdi:video"
+
+    def _bundle(self) -> dict[str, Any] | None:
+        candidates = self.device_data.recent_bundles
+        if self._prey_only:
+            # last_prey_bundle reicht weiter zurueck als die letzten 10
+            candidates = [b for b in candidates if b.get("is_prey")] or (
+                [self.device_data.last_prey_bundle]
+                if self.device_data.last_prey_bundle
+                else []
+            )
+        for bundle in candidates:
+            if bundle.get("video_file"):
+                return bundle
+        return None
+
+    @property
+    def native_value(self) -> datetime | None:
+        bundle = self._bundle()
+        if bundle is None:
+            return None
+        return parse_flappie_datetime(bundle.get("created_at"))
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        bundle = self._bundle()
+        if bundle is None:
+            return {"bundle_id": None, "prey": None, "media_content_id": None}
+        return {
+            "bundle_id": bundle.get("id"),
+            "prey": bool(bundle.get("is_prey")),
+            "media_content_id": bundle_media_content_id(self._entry_id, bundle),
         }
 
 
