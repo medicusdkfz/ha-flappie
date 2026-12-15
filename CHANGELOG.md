@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.7 — 2026-12-15
+
+- **Default cloud poll interval raised from 60 s to 300 s** (#4, contributed by Flappie themselves — thanks!). Flap events only become visible in the cloud ~5–10 minutes after a pass anyway, and across all installations the shorter interval multiplied backend load without buying real latency. Please update so the unofficial API stays a welcome guest.
+
 ## 0.8.6 — 2026-08-14
 
 - Prey lock duration slider now spans **1–60 minutes** — exactly the range the cloud accepts, so the dynamic maximum from 0.8.5 is gone
