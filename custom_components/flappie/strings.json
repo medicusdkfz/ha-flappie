@@ -34,6 +34,17 @@
       "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]"
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Integration options",
+        "description": "Disabling removes the health entities; locally stored treatment data may be lost. Re-enabling recreates them.",
+        "data": {
+          "enable_health_tracking": "Enable local health tracking (deworming, flea treatment, and vet visits)"
+        }
+      }
+    }
+  },
   "entity": {
     "binary_sensor": {
       "prey_system_lock": { "name": "Prey lock active" },

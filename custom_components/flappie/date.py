@@ -13,8 +13,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from . import FlappieConfigEntry
-from .const import CONF_ENABLE_HEALTH_TRACKING, HEALTH_ICONS, HEALTH_TYPES
+from . import FlappieConfigEntry, health_tracking_enabled
+from .const import HEALTH_ICONS, HEALTH_TYPES
 from .entity import FlappieCatEntity
 
 
@@ -25,7 +25,7 @@ async def async_setup_entry(
 ) -> None:
     coordinator = entry.runtime_data
     first_device_id = next(iter(coordinator.data.devices), None)
-    if entry.data.get(CONF_ENABLE_HEALTH_TRACKING, True):
+    if health_tracking_enabled(entry):
         async_add_entities(
             FlappieHealthLastDate(coordinator, cat_id, first_device_id, health_type)
             for cat_id in coordinator.data.cats

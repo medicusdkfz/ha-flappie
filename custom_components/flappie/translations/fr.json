@@ -34,6 +34,17 @@
       "reauth_successful": "La réauthentification a réussi"
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options de l'intégration",
+        "description": "La désactivation supprime les entités de santé ; les données de traitement enregistrées localement peuvent être perdues. La réactivation les recrée.",
+        "data": {
+          "enable_health_tracking": "Activer le suivi de santé local (traitements et visites vétérinaires)"
+        }
+      }
+    }
+  },
   "entity": {
     "binary_sensor": {
       "prey_system_lock": { "name": "Verrouillage anti-proie actif" },

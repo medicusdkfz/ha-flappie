@@ -11,8 +11,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from . import FlappieConfigEntry
-from .const import CONF_ENABLE_HEALTH_TRACKING
+from . import FlappieConfigEntry, health_tracking_enabled
 from .entity import FlappieEntity
 
 
@@ -71,7 +70,7 @@ async def async_setup_entry(
     first_device_id = next(iter(coordinator.data.devices), None)
     if (
         first_device_id is not None
-        and entry.data.get(CONF_ENABLE_HEALTH_TRACKING, True)
+        and health_tracking_enabled(entry)
     ):
         entities.extend(
             FlappieHealthOptionSwitch(coordinator, first_device_id, option, icon)

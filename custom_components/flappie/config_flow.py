@@ -8,8 +8,14 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlow,
+)
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
+from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import FlappieApiClient, FlappieApiError, FlappieAuthError
@@ -38,6 +44,12 @@ class FlappieConfigFlow(ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
     _pending_entry_data: dict[str, Any]
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> FlappieOptionsFlow:
+        """Options-Flow: Gesundheits-Tracking nachträglich umschalten."""
+        return FlappieOptionsFlow()
 
     async def _async_validate(self, email: str, password: str) -> str | None:
         """Try to log in; return an error key or None."""
@@ -119,4 +131,28 @@ class FlappieConfigFlow(ConfigFlow, domain=DOMAIN):
             data_schema=STEP_REAUTH_SCHEMA,
             description_placeholders={CONF_EMAIL: entry.data[CONF_EMAIL]},
             errors=errors,
+        )
+
+
+class FlappieOptionsFlow(OptionsFlow):
+    """Gesundheits-Tracking nachträglich ein- oder ausschalten."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+        current = self.config_entry.options.get(
+            CONF_ENABLE_HEALTH_TRACKING,
+            self.config_entry.data.get(CONF_ENABLE_HEALTH_TRACKING, True),
+        )
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_ENABLE_HEALTH_TRACKING, default=current
+                    ): bool,
+                }
+            ),
         )

@@ -16,8 +16,8 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from homeassistant.util import dt as dt_util
 
-from . import FlappieConfigEntry
-from .const import CONF_ENABLE_HEALTH_TRACKING, HEALTH_ICONS, HEALTH_TYPES
+from . import FlappieConfigEntry, health_tracking_enabled
+from .const import HEALTH_ICONS, HEALTH_TYPES
 from .coordinator import FlappieCoordinator, FlappieDeviceData, add_months
 from .entity import FlappieCatEntity, FlappieEntity
 
@@ -70,7 +70,7 @@ async def async_setup_entry(
         for description in BINARY_SENSORS
     ]
     first_device_id = next(iter(coordinator.data.devices), None)
-    if entry.data.get(CONF_ENABLE_HEALTH_TRACKING, True):
+    if health_tracking_enabled(entry):
         entities.extend(
             FlappieHealthDueBinarySensor(
                 coordinator, cat_id, first_device_id, health_type

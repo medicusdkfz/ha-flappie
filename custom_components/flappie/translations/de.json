@@ -34,6 +34,17 @@
       "reauth_successful": "Neuanmeldung erfolgreich"
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Integrationseinstellungen",
+        "description": "Beim Deaktivieren werden die Gesundheits-Entitäten entfernt; lokal gespeicherte Behandlungsdaten können dabei verloren gehen. Beim Aktivieren werden sie neu angelegt.",
+        "data": {
+          "enable_health_tracking": "Lokales Gesundheits-Tracking aktivieren (Wurmkur, Flohbehandlung und Arztbesuche)"
+        }
+      }
+    }
+  },
   "entity": {
     "binary_sensor": {
       "prey_system_lock": { "name": "Beutesperre aktiv" },

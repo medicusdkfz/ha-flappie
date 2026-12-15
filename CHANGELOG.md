@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 — 2026-12-15
+
+- **Health tracking can now be toggled after setup** via *Configure* on the integration (options flow) — no more re-adding the integration to change the choice made during setup. Disabling cleanly removes the health entities from the registry; locally stored treatment data may be lost when toggling off.
+
 ## 0.9.0 — 2026-12-15
 
 - **Health tracking is now optional** (#1, thanks @GuentherAtThePhone): a new setup step lets you skip the local deworming/flea/vet entities entirely. Existing installations keep them enabled.

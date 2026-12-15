@@ -7,9 +7,8 @@ from homeassistant.const import EntityCategory, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from . import FlappieConfigEntry
+from . import FlappieConfigEntry, health_tracking_enabled
 from .const import (
-    CONF_ENABLE_HEALTH_TRACKING,
     HEALTH_INTERVAL_MAX,
     HEALTH_TYPES,
     PREY_LOCK_MINUTES_MAX,
@@ -29,7 +28,7 @@ async def async_setup_entry(
         for device_id in coordinator.data.devices
     ]
     first_device_id = next(iter(coordinator.data.devices), None)
-    if entry.data.get(CONF_ENABLE_HEALTH_TRACKING, True):
+    if health_tracking_enabled(entry):
         entities.extend(
             FlappieHealthInterval(coordinator, cat_id, first_device_id, health_type)
             for cat_id in coordinator.data.cats

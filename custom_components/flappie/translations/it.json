@@ -34,6 +34,17 @@
       "reauth_successful": "La nuova autenticazione è riuscita"
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni di integrazione",
+        "description": "La disattivazione rimuove le entità sanitarie; i dati dei trattamenti salvati localmente potrebbero andare persi. La riattivazione le ricrea.",
+        "data": {
+          "enable_health_tracking": "Abilita il monitoraggio sanitario locale (trattamenti e visite veterinarie)"
+        }
+      }
+    }
+  },
   "entity": {
     "binary_sensor": {
       "prey_system_lock": { "name": "Blocco antipreda attivo" },
