@@ -6,7 +6,10 @@ DOMAIN = "flappie"
 
 BASE_URL = "https://app.flappiedoors.com"
 
-DEFAULT_SCAN_INTERVAL = 60  # seconds; README des API-Pakets bittet um >= 30 s
+# 300 s: cloud events already appear ~5–10 min after a flap pass, so a 60 s
+# poll buys little latency while multiplying API load (~devices/dashboard/cats/
+# bundles pages/settings/status every cycle). Etiquette still asks for >= 30 s.
+DEFAULT_SCAN_INTERVAL = 300  # seconds
 
 SIGNAL_NEW_BUNDLE = "flappie_new_bundle_{}"  # formatiert mit entry_id
 

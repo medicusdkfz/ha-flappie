@@ -215,7 +215,7 @@ automation:
 
 Hard-earned knowledge about the Flappie cloud, so you don’t have to rediscover it:
 
-- **Cloud polling only.** Poll interval is 60 s (the API’s unofficial etiquette asks for ≥ 30 s). Events therefore arrive with up to a minute of delay — the cloud offers no push channel for third parties.
+- **Cloud polling only.** Poll interval is 300 s / 5 min (the API’s unofficial etiquette asks for ≥ 30 s). Door/state updates therefore arrive with up to five minutes of delay — the cloud offers no push channel for third parties.
 - **Events (“bundles”) expire after 7 days** server-side. That is why the *last prey event* sensor reads `latest_prey_detection` from the cloud dashboard instead of the event list — that field is persistent.
 - **Media URLs are short-lived signed links.** The integration always re-requests a fresh URL right before serving an image or playing a video.
 - **The list filters `fromCreatedAt`/`toCreatedAt` are ignored by the backend** (verified 08/2026). Daily counts are computed client-side by paginating the event list.
@@ -223,7 +223,7 @@ Hard-earned knowledge about the Flappie cloud, so you don’t have to rediscover
 - **No direction information.** The camera watches the outside; the API does not distinguish entering from leaving. “Activity” counts flap events.
 - **RFID:** the settings flag exists in the backend, but per the vendor the door does not read microchips; selective access is the camera-based “Cat ID” feature. The switch is disabled by default and its effect is unknown.
 - **Timestamps from the cloud are timezone-naive in the device's local timezone** (`zone_info`), *not* UTC — verified against a real flap passage. The integration interprets them in Home Assistant's local timezone, which in practice matches the device's `zone_info`.
-- **Cloud processing latency:** a flap event becomes visible in the cloud (app *and* API) roughly 5–10 minutes after it happens — the door uploads the video and the AI analyses it first. Add up to 60 s polling on top for Home Assistant.
+- **Cloud processing latency:** a flap event becomes visible in the cloud (app *and* API) roughly 5–10 minutes after it happens — the door uploads the video and the AI analyses it first. Add up to 300 s polling on top for Home Assistant.
 
 ## Troubleshooting
 

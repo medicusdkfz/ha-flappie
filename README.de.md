@@ -214,7 +214,7 @@ automation:
 
 Hart erarbeitetes Wissen über die Flappie-Cloud, damit es niemand neu entdecken muss:
 
-- **Nur Cloud-Polling.** Intervall 60 s (die inoffizielle API-Etikette bittet um ≥ 30 s). Ereignisse kommen daher mit bis zu einer Minute Verzögerung — die Cloud bietet keinen Push für Drittanbieter.
+- **Nur Cloud-Polling.** Intervall 300 s / 5 Min. (die inoffizielle API-Etikette bittet um ≥ 30 s). Tür-/Status-Updates kommen daher mit bis zu fünf Minuten Verzögerung — die Cloud bietet keinen Push für Drittanbieter.
 - **Ereignisse („Bundles") verfallen serverseitig nach 7 Tagen.** Deshalb bezieht der Sensor *Letztes Beute-Ereignis* sein Datum aus `latest_prey_detection` des Cloud-Dashboards statt aus der Ereignisliste — dieses Feld ist dauerhaft.
 - **Medien-URLs sind kurzlebige signierte Links.** Die Integration fordert direkt vor dem Ausliefern eines Bilds bzw. Abspielen eines Videos immer eine frische URL an.
 - **Die Listenfilter `fromCreatedAt`/`toCreatedAt` werden vom Backend ignoriert** (verifiziert 08/2026). Tageszähler werden clientseitig durch Paginieren der Ereignisliste berechnet.
@@ -222,7 +222,7 @@ Hart erarbeitetes Wissen über die Flappie-Cloud, damit es niemand neu entdecken
 - **Keine Richtungsinformation.** Die Kamera schaut nach draußen; die API unterscheidet nicht zwischen Rein und Raus. „Aktivität" zählt Klappen-Ereignisse.
 - **RFID:** Das Settings-Flag existiert im Backend, aber laut Hersteller liest die Klappe keine Mikrochips; selektiver Zutritt ist das kamerabasierte „Cat ID". Der Schalter ist standardmäßig deaktiviert, seine Wirkung unbekannt.
 - **Zeitstempel der Cloud sind zeitzonen-naiv in der Geräte-Zeitzone** (`zone_info`), *nicht* UTC — verifiziert anhand eines realen Durchgangs. Die Integration interpretiert sie in der HA-Zeitzone, die in der Praxis der `zone_info` der Klappe entspricht.
-- **Verarbeitungslatenz der Cloud:** Ein Klappen-Ereignis wird erst ~5–10 Minuten nach dem Durchgang in der Cloud sichtbar (App *und* API) — die Klappe lädt das Video hoch und die KI analysiert es. Dazu kommen bis zu 60 s Polling in Home Assistant.
+- **Verarbeitungslatenz der Cloud:** Ein Klappen-Ereignis wird erst ~5–10 Minuten nach dem Durchgang in der Cloud sichtbar (App *und* API) — die Klappe lädt das Video hoch und die KI analysiert es. Dazu kommen bis zu 300 s Polling in Home Assistant.
 
 ## Fehlerbehebung
 
