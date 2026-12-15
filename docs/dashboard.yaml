@@ -41,14 +41,19 @@ views:
                 style: slider
             grid_options:
               columns: full
+          # Statuswerte kompakt als Badges an der Überschrift (HA 2024.11+)
           - type: heading
             heading: Status
             icon: mdi:information-outline
-          - type: tile
-            entity: sensor.YOUR_DEVICE_turstatus
-            name: Türstatus
-            grid_options:
-              columns: full
+            badges:
+              - type: entity
+                entity: sensor.YOUR_DEVICE_turstatus
+              - type: entity
+                entity: sensor.YOUR_DEVICE_blockierte_beute
+              - type: entity
+                entity: binary_sensor.YOUR_DEVICE_beutesperre_aktiv
+              - type: entity
+                entity: binary_sensor.YOUR_DEVICE_zeitplan_aktiv
           - type: tile
             entity: sensor.YOUR_DEVICE_letztes_ereignis
             name: Letztes Ereignis
@@ -58,21 +63,6 @@ views:
             entity: sensor.YOUR_DEVICE_letztes_beute_ereignis
             name: Letztes Beute-Ereignis
             color: red
-            grid_options:
-              columns: full
-          - type: tile
-            entity: sensor.YOUR_DEVICE_blockierte_beute
-            name: Blockierte Beute
-            grid_options:
-              columns: full
-          - type: tile
-            entity: binary_sensor.YOUR_DEVICE_beutesperre_aktiv
-            name: Beutesperre aktiv
-            grid_options:
-              columns: full
-          - type: tile
-            entity: binary_sensor.YOUR_DEVICE_zeitplan_aktiv
-            name: Zeitplan aktiv
             grid_options:
               columns: full
           - type: heading
@@ -117,9 +107,34 @@ views:
           - type: heading
             heading: Letzte Ereignisse
             icon: mdi:motion-play-outline
-          - type: button
-            name: Videos ansehen
-            icon: mdi:play-circle-outline
+          # Shortcut-Karte (HA 2026.5+); auf älteren Versionen stattdessen
+          # eine button-Karte mit derselben tap_action verwenden
+          - type: shortcut
+            label: Videos ansehen
+            description: Alle Clips im Medienbrowser
+            icon: mdi:motion-play-outline
+            color: primary
+            tap_action:
+              action: navigate
+              navigation_path: /media-browser/browser/app%2Cmedia-source%3A%2F%2Fflappie
+            grid_options:
+              columns: full
+          # Neueste Clips direkt als Kacheln (Sensoren ab v0.9.0); das Attribut
+          # media_content_id eignet sich für eigene Automationen und Karten
+          - type: tile
+            entity: sensor.YOUR_DEVICE_letztes_video
+            name: Letztes Video
+            icon: mdi:video
+            tap_action:
+              action: navigate
+              navigation_path: /media-browser/browser/app%2Cmedia-source%3A%2F%2Fflappie
+            grid_options:
+              columns: full
+          - type: tile
+            entity: sensor.YOUR_DEVICE_letztes_beute_video
+            name: Letztes Beute-Video
+            icon: mdi:video
+            color: red
             tap_action:
               action: navigate
               navigation_path: /media-browser/browser/app%2Cmedia-source%3A%2F%2Fflappie
